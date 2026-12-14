@@ -1,0 +1,169 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;700;800&family=Nunito:wght@400;700;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "Nunito", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Custom visual styles and animation utilities */
+.manga-card {
+  transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.manga-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 10px 10px 0px #1e1b4b !important;
+}
+
+.btn-anime {
+  position: relative;
+  border: 3px solid #0f172a;
+  border-radius: 9999px;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 4px 4px 0px #0f172a;
+  transition: all 0.1s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-anime:hover {
+  transform: translateY(-2px);
+  box-shadow: 6px 6px 0px #0f172a;
+}
+
+.btn-anime:active {
+  transform: translateY(2px);
+  box-shadow: 2px 2px 0px #0f172a;
+}
+
+.six-line-tab {
+  letter-spacing: 0.1em;
+}
+
+/* 3D Doubao robotic transitions */
+.scene-3d {
+  width: 150px;
+  height: 180px;
+  perspective: 1000px;
+  position: relative;
+}
+
+.mech-doubao {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transform: rotateY(-10deg) rotateX(10deg);
+  animation: hoverMech 4s ease-in-out infinite alternate;
+}
+
+.mech-head {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  width: 130px;
+  height: 110px;
+  background: linear-gradient(135deg, #FFFFFF, #F1F5F9);
+  border-radius: 24px;
+  border: 4px solid #0f172a;
+  box-shadow: inset 0 0 15px rgba(16, 185, 129, 0.2), 6px 6px 0px rgba(15, 23, 42, 0.25);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.mech-ear {
+  position: absolute;
+  top: -15px;
+  width: 20px;
+  height: 30px;
+  background: #EF4444; /* red key */
+  border: 3px solid #0f172a;
+  border-radius: 6px 6px 0 0;
+}
+
+.ear-left {
+  left: 15px;
+  transform: rotate(-12deg);
+}
+
+.ear-right {
+  right: 15px;
+  transform: rotate(12deg);
+}
+
+.mech-face {
+  display: flex;
+  gap: 20px;
+}
+
+.mech-eye {
+  width: 24px;
+  height: 32px;
+  background: #0f172a;
+  border-radius: 50%;
+  position: relative;
+  animation: blink 4s infinite;
+}
+
+.mech-eye::after {
+  content: '';
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 8px;
+  height: 12px;
+  background: #ffffff;
+  border-radius: 50%;
+}
+
+.mech-mouth {
+  width: 32px;
+  height: 8px;
+  background: #F59E0B;
+  border-radius: 8px;
+  border: 2px solid #0f172a;
+  margin-top: 12px;
+  transition: all 0.15s ease;
+}
+
+/* Speaking mouth flutter */
+.is-speaking .mech-mouth {
+  animation: speakWave 0.15s infinite alternate;
+  background: #10B981;
+}
+
+@keyframes hoverMech {
+  0% {
+    transform: translateY(0px) rotateY(-10deg) rotateX(10deg);
+  }
+  100% {
+    transform: translateY(-10px) rotateY(10deg) rotateX(-5deg);
+  }
+}
+
+@keyframes speakWave {
+  0% {
+    height: 4px;
+    width: 24px;
+  }
+  100% {
+    height: 20px;
+    width: 14px;
+    border-radius: 50%;
+    background: #EF4444;
+  }
+}
+
+@keyframes blink {
+  0%, 46%, 48%, 100% {
+    transform: scaleY(1);
+  }
+  47% {
+    transform: scaleY(0.1);
+  }
+}

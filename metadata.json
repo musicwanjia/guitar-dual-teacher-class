@@ -1,0 +1,10 @@
+{
+  "name": "Guitar Dual-Teacher Class",
+  "description": "An interactive dual-teacher guitar learning applet with multi-level slide navigation, a smart guitar tuner, chord exercises, and AI tutor feedback.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
